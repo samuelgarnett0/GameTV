@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.sitebox.tv'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'app.sitebox.tv'
+        minSdk 26
+        targetSdk 34
+        // Rises with every GitHub build so new versions install over old ones
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName '1.0'
+    }
+    signingConfigs {
+        own {
+            storeFile file('sitebox.jks')
+            storePassword 'sitebox'
+            keyAlias 'sitebox'
+            keyPassword 'sitebox'
+        }
+    }
+    buildTypes { release { signingConfig signingConfigs.own; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
